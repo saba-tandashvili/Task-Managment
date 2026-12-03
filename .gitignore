@@ -1,6 +1,4 @@
 node_modules/
-prisma/
 .env
-.gitignore
 uploads/
 *.zip
