@@ -2,13 +2,13 @@ const express = require("express");
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
-const prisma = require("./prisma");
-const { authenticate } = require("./middleware");
+const prisma = require("../config/database");
+const { authenticate } = require("../middleware/auth");
 
 const router = express.Router();
 router.use(authenticate);
 
-const uploadDir = path.join(__dirname, "uploads");
+const uploadDir = path.join(__dirname, "..", "uploads");
 fs.mkdirSync(uploadDir, { recursive: true });
 const upload = multer({
   dest: uploadDir,

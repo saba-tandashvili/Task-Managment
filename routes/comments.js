@@ -1,7 +1,7 @@
 const express = require("express");
 const { z } = require("zod");
-const prisma = require("./prisma");
-const { authenticate } = require("./middleware");
+const prisma = require("../config/database");
+const { authenticate } = require("../middleware/auth");
 
 const router = express.Router();
 router.use(authenticate);

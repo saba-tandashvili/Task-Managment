@@ -5,10 +5,10 @@ const cors = require("cors");
 const path = require("path");
 const swaggerUi = require("swagger-ui-express");
 const rateLimit = require("express-rate-limit");
-const authRoutes = require("./auth");
-const userRoutes = require("./users");
-const prisma = require("./prisma");
-const errorHandler = require("./error-handler");
+const authRoutes = require("./routes/auth");
+const userRoutes = require("./routes/users");
+const prisma = require("./config/database");
+const errorHandler = require("./middleware/error-handler");
 
 const app = express();
 app.disable("x-powered-by");
@@ -40,9 +40,9 @@ const swaggerDocument = {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
-app.use("/api/tasks", require("./tasks"));
-app.use("/api/tasks", require("./comments"));
-app.use("/api/tasks", require("./files"));
+app.use("/api/tasks", require("./routes/tasks"));
+app.use("/api/tasks", require("./routes/comments"));
+app.use("/api/tasks", require("./routes/files"));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 app.get("/openapi.json", (req, res) => res.json(swaggerDocument));

@@ -1,8 +1,8 @@
 const express = require("express");
 const { z } = require("zod");
 const nodemailer = require("nodemailer");
-const prisma = require("./prisma");
-const { authenticate, requireAdmin } = require("./middleware");
+const prisma = require("../config/database");
+const { authenticate, requireAdmin } = require("../middleware/auth");
 
 const router = express.Router();
 router.use(authenticate);

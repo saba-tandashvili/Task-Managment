@@ -2,8 +2,8 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { z } = require("zod");
-const prisma = require("./prisma");
-const { authenticate, requireAdmin } = require("./middleware");
+const prisma = require("../config/database");
+const { authenticate, requireAdmin } = require("../middleware/auth");
 
 const router = express.Router();
 
